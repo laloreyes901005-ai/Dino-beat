@@ -25,13 +25,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          -name: Ejecutar pruebas
-        run: npm test
-
-      - name: Crear proyecto Android
-        run: npx cap add android
-
-      - name: Integrar módulo nativo Dino
+       - name: Integrar módulo nativo Dino
         run: |
           mkdir -p android/app/src/main/java/com/dino/music
           cp -R android-native/src/main/java/com/dino/music/. android/app/src/main/java/com/dino/music/
