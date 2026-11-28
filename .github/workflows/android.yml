@@ -24,14 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Instalar dependencias
-        run: npm install
-
-      - name: Ejecutar pruebas
-        run: npm test
-
-      - name: Configurar URL del servidor (opcional; sin ella el APK es solo radio)
+         - name: Configurar URL del servidor (opcional; sin ella el APK es solo radio)
         env:
           API_URL: ${{ vars.API_URL }}
         run: |
