@@ -1,0 +1,54 @@
+name: 
+name: Crear APK Dino Music
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Ejecutar pruebas
+        run: npm test
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Integrar módulo nativo Dino
+        run: |
+          mkdir -p android/app/src/main/java/com/dino/music
+          cp -R android-native/src/main/java/com/dino/music/. android/app/src/main/java/com/dino/music/
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Publicar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dino-music-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
