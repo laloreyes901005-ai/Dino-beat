@@ -40,7 +40,6 @@ jobs:
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
-
-      - name: Compilar APK
+        -      - name: Compilar APK
         working-directory: android
-        run: chmod +x gradlew &&
+        run: chmod +x gradlew && ./gradlew assembleDebug
