@@ -18,12 +18,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-        - name: Instalar Java
+
+      - name: Instalar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-         - name: Configurar URL del servidor (opcional; sin ella el APK es solo radio)
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Configurar URL del servidor (opcional; sin ella el APK es solo radio)
         env:
           API_URL: ${{ vars.API_URL }}
         run: |
