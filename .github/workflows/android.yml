@@ -38,11 +38,6 @@ jobs:
       - name: Preparar Android
         run: npx cap add android
 
-      - name: Integrar módulo Android nativo Dino
-        run: |
-          mkdir -p android/app/src/main/java/com/dino/music
-          cp -R android-native/src/main/java/com/dino/music/. android/app/src/main/java/com/dino/music/
-
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
