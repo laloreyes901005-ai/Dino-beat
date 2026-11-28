@@ -1,9 +1,12 @@
-🦖 Dino Music
+# 🦖 Dino Music
 
-Reproductor de música para web y Android. Busca y reproduce pistas de SoundCloud a través de un pequeño servidor Node.js (que guarda las credenciales) y se empaqueta como APK con Capacitor.
+Reproductor para web y Android que se empaqueta como APK con Capacitor. Tiene dos modos:
+
+- **Radio en vivo (por defecto, gratis):** sin servidor ni claves. Busca y reproduce emisoras de todo el mundo usando [Radio Browser](https://www.radio-browser.info/), un directorio público.
+- **Música (opcional):** si configurás `API_URL`, usa un pequeño servidor Node.js propio que busca y reproduce pistas de SoundCloud (requiere credenciales de SoundCloud, que hoy exigen suscripción Artist Pro).
 
 ## Características
-- Búsqueda de canciones y artistas, con estantes por género en el inicio.
+- Búsqueda de emisoras (o de canciones y artistas en modo música), con estantes por género en el inicio.
 - Reproductor con barra de progreso, anterior/siguiente, aleatorio y repetir.
 - "Me gusta" guardados en el dispositivo (`localStorage`).
 - Controles en la pantalla de bloqueo (Media Session).
@@ -26,9 +29,9 @@ test/                Pruebas (Node, sin dependencias extra)
 ## Uso local
 ```bash
 npm install
-cp .env.example .env     # completá SOUNDCLOUD_CLIENT_ID y SOUNDCLOUD_CLIENT_SECRET
-npm start                # http://localhost:3000
+npm start                # http://localhost:3000  (modo radio: no necesita claves)
 ```
+Para el modo música, antes copiá `.env.example` a `.env` y completá `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_CLIENT_SECRET`. Como la web local se sirve desde el mismo servidor, ahí `API_BASE` queda vacío y la app entra en modo radio; el modo música se usa en el APK con `API_URL`.
 `npm run dev` reinicia el servidor al guardar cambios.
 
 ### Variables de entorno
@@ -40,21 +43,20 @@ npm start                # http://localhost:3000
 
 Nunca subas el archivo `.env` al repositorio (ya está en `.gitignore`).
 
-## Publicar el servidor
+## Publicar el servidor (solo modo música)
 Subilo a Render, Railway o similar:
 - **Start command:** `npm start`
 - Configurá `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_CLIENT_SECRET` como variables de entorno.
 - Anotá la URL HTTPS pública (por ejemplo `https://tu-servidor.onrender.com`).
 
 ## Compilar el APK con GitHub Actions
-1. En GitHub: **Settings > Secrets and variables > Actions > Variables > New repository variable**
-   - Nombre: `API_URL`
-   - Valor: la URL HTTPS de tu servidor (sin claves ni tokens).
+1. **Modo radio (sin costo):** no configures nada.
+   **Modo música:** en GitHub, **Settings > Secrets and variables > Actions > Variables > New repository variable** con nombre `API_URL` y la URL HTTPS de tu servidor (sin claves ni tokens).
 2. Hacé push a `main`, o andá a **Actions > Crear APK Dino Music > Run workflow**.
 3. Cuando termine en verde, abrí la ejecución y descargá el artefacto **`dino-music-apk`** (`app-debug.apk`).
 
 Notas:
-- `API_URL` es opcional para compilar, pero sin ella el APK queda sin servidor y no podrá buscar música. Si está definida, debe empezar con `https://`.
+- `API_URL` es opcional. Sin ella el APK funciona como radio en vivo. Si está definida, debe empezar con `https://`.
 - El workflow ejecuta las pruebas, genera el proyecto Android con Capacitor, copia el módulo nativo y corre `./gradlew assembleDebug`.
 - El APK es de **debug** (sin firmar para tienda). Para publicar en Google Play hay que generar una versión release firmada.
 
