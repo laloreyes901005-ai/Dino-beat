@@ -1,37 +1,8 @@
+# Dino Music
+1. Subí el servidor a Render/Railway (Start: `npm start`) con `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_CLIENT_SECRET`.
+2. En GitHub: Settings > Secrets and variables > Actions > Variables > `API_URL` = `https://tu-servidor.onrender.com`
+3. Push a `main` > pestaña Actions > "Build APK" > descargá `dino-music-apk`.
 
-# Dino Music 🦖
+## Módulo Android nativo / DEX
 
-Reproductor de música con streaming online, radio, búsqueda, favoritos y listas de reproducción.
-
-## Funciones
-
-- Streaming de música online
-- Radios online
-- Búsqueda de música
-- Favoritos
-- Listas de reproducción
-- Cola de reproducción
-- Reproducción de archivos locales
-- Live Listening Rooms
-- Interfaz móvil
-- Integración con proveedores musicales
-
-## Tecnologías
-
-- JavaScript
-- Node.js
-- Capacitor
-- Android
-- APIs musicales
-
-## Construcción APK
-
-El proyecto utiliza GitHub Actions para automatizar la compilación Android.
-
-## Estado
-
-Proyecto en desarrollo.
-
-## Autor
-
-Dino Music
+El código Java en `android-native/src/main/java` se integra en el proyecto Android generado por Capacitor durante CI y queda compilado dentro de `classes.dex` del APK. Incluye cliente HTTPS, modelo de emisora, búsqueda Radio Browser y plugin nativo Capacitor. La interfaz aún no invoca el plugin; la integración de la pantalla Radio queda como etapa siguiente.
