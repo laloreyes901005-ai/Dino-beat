@@ -1,0 +1,42 @@
+@font-face {
+    font-family: "Maven Pro Regular";
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/MavenPro-Regular.eot');
+    src: local('Maven Pro Regular'), local('Maven Pro Regular'), url('../fonts/MavenPro-Regular.ttf') format('truetype'), url('../fonts/MavenPro-Regular.eot') format('embedded-opentype'), url('../fonts/MavenPro-Regular.woff') format('woff');
+}
+
+body {
+    background-color: rgb(48, 48, 48);
+    text-align: center;
+    padding-top: 20px;
+    font-family: "Maven Pro Regular";
+    color: rgb(255, 255, 255);
+}
+a{
+	color: rgb(255, 255, 255);
+}
+h1 {
+    margin: 30px 0 50px 0;
+    font-size: 25px;
+}
+
+.button {
+    cursor: pointer;
+    font-family: "Maven Pro Regular";
+    background-color: rgb(60, 135, 58);
+    padding: 7px 10px 8px 10px;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-decoration: none;
+    -webkit-font-smoothing: antialiased;
+    display: inline-block;
+}
+
+#footer {
+    font-size: 13px;
+    margin-top: 60px;
+}
