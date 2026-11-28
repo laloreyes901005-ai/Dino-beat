@@ -25,11 +25,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Instalar dependencias
-        run: npm install
-
-      - name: Ejecutar pruebas
+          -name: Ejecutar pruebas
         run: npm test
 
       - name: Crear proyecto Android
