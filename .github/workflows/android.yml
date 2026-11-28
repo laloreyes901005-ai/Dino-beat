@@ -1,4 +1,3 @@
-
 name: Crear APK Dino Music
 
 on:
@@ -27,21 +26,37 @@ jobs:
           java-version: 17
 
       - name: Instalar dependencias
+        working-directory: dino-music
         run: npm install
 
+      - name: Ejecutar pruebas
+        working-directory: dino-music
+        run: npm test
+
+      - name: Configurar API
+        working-directory: dino-music
+        run: |
+          echo "window.API_BASE = '${{ vars.API_URL }}';" > public/config.js
+
       - name: Preparar Android
+        working-directory: dino-music
         run: npx cap add android
 
-      - name: Sincronizar Capacitor
+      - name: Integrar módulo nativo Dino
+        run: |
+          mkdir -p dino-music/android/app/src/main/java/com/dino/music
+          cp -R dino-music/android-native/src/main/java/com/dino/music/. dino-music/android/app/src/main/java/com/dino/music/
+
+      - name: Sincronizar Android
+        working-directory: dino-music
         run: npx cap sync android
 
       - name: Compilar APK
-        run: cd android && ./gradlew assembleDebug
+        working-directory: dino-music/android
+        run: chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: dino-music-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-  
+          path: dino-music/android/app/build/outputs/apk/debug/app-debug.apk
