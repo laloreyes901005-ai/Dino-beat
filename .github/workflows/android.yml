@@ -28,19 +28,12 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
-      - name: Configurar URL del servidor (opcional; sin ella el APK es solo radio)
+      - name: Configurar URL del servidor
         env:
           API_URL: ${{ vars.API_URL }}
         run: |
-          if [ -z "$API_URL" ]; then
-            echo "::notice::API_URL no está definida: el APK funcionará como radio en vivo (Radio Browser), sin servidor."
-          else
-            case "$API_URL" in
-              https://*) ;;
-              *) echo "::error::API_URL debe empezar con https://"; exit 1 ;;
-            esac
-          fi
-          node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("public/config.js", "window.API_BASE = " + JSON.stringify(process.env.API_URL || "") + ";\n")'
+          mkdir -p public
+          printf 'window.API_BASE = "%s";\n' "$API_URL" > public/config.js
 
       - name: Preparar Android
         run: npx cap add android
