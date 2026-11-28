@@ -1,12 +1,11 @@
-name: Crear APK
 
-name: Build Dino Music APK
+name: Crear APK Dino Music
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - principal
+      - main
 
 jobs:
   build:
@@ -30,10 +29,10 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
-      - name: Preparar Capacitor
+      - name: Preparar Android
         run: npx cap add android
 
-      - name: Sincronizar Android
+      - name: Sincronizar Capacitor
         run: npx cap sync android
 
       - name: Compilar APK
@@ -44,3 +43,5 @@ jobs:
         with:
           name: dino-music-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  
