@@ -1,4 +1,3 @@
-
 name: Crear APK Dino Music
 
 on:
@@ -25,7 +24,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-       - name: Integrar módulo nativo Dino
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Integrar módulo nativo Dino
         run: |
           mkdir -p android/app/src/main/java/com/dino/music
           cp -R android-native/src/main/java/com/dino/music/. android/app/src/main/java/com/dino/music/
